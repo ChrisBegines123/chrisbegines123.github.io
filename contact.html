@@ -83,7 +83,33 @@
 
         .resume-section {
             text-align: center;
-            max-width: 600px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .pdf-viewer {
+            width: 100%;
+            height: 80vh;
+            max-height: 1000px;
+            margin-bottom: 2rem;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.2);
+            background: #1a1f3a;
+        }
+
+        .pdf-viewer iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .resume-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
         }
 
         .page-title {
@@ -106,7 +132,7 @@
             display: inline-flex;
             align-items: center;
             gap: 1rem;
-            padding: 1.8rem 3rem;
+            padding: 1.2rem 2.2rem;
             background: linear-gradient(135deg, #00d4ff 0%, #00ff88 100%);
             color: #0a0e27;
             text-decoration: none;
@@ -143,6 +169,21 @@
         .resume-btn span {
             position: relative;
             z-index: 1;
+        }
+
+        .resume-btn.secondary {
+            background: transparent;
+            border: 2px solid #00d4ff;
+            color: #00d4ff;
+            box-shadow: none;
+        }
+
+        .resume-btn.secondary::before {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(0, 255, 136, 0.15));
+        }
+
+        .resume-btn.secondary:hover {
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.25);
         }
 
         .icon {
@@ -186,12 +227,23 @@
         <div class="resume-section">
             <h1 class="page-title">My Resume</h1>
             <p class="subtitle">
-                Download my complete resume to learn more about my experience, skills, and achievements in cybersecurity and software development.
+                View my complete resume below, or download a copy to learn more about my experience, skills, and achievements in cybersecurity and software development.
             </p>
-            <a href="BEGINES_CHRIS_RESUME.pdf" class="resume-btn" download>
-                <span class="icon">📄</span>
-                <span>Download Resume</span>
-            </a>
+
+            <div class="pdf-viewer">
+                <iframe src="BEGINES_CHRIS_RESUME.pdf" title="Chris Begines Resume"></iframe>
+            </div>
+
+            <div class="resume-actions">
+                <a href="BEGINES_CHRIS_RESUME.pdf" class="resume-btn secondary" target="_blank" rel="noopener noreferrer">
+                    <span class="icon">🔍</span>
+                    <span>Open Full View</span>
+                </a>
+                <a href="BEGINES_CHRIS_RESUME.pdf" class="resume-btn" download>
+                    <span class="icon">📄</span>
+                    <span>Download Resume</span>
+                </a>
+            </div>
         </div>
     </div>
 </body>
